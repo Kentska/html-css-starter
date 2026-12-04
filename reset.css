@@ -76,3 +76,180 @@ ul[role="list"], ol[role="list"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Tillägg att använda om man vill göra en sida enkel att hantera med breakout */
+:root {
+  /* Fonts */
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-poppins: "Poppins", system-ui, -apple-system, sans-serif;
+
+  /* Brand Colors */
+  --purple-100: oklch(95.6% 0.028 282);
+  --purple-200: oklch(91.7% 0.049 281);
+  --purple-400: oklch(65.382% 0.18828 279.856);
+  --purple-600: oklch(51.52% 0.2801 282.26);
+  --purple-800: oklch(33.8% 0.24 285);
+  --indigo-100: oklch(94.5% 0.015 264);
+
+  /* Neutral Colors */
+  --gray-50: oklch(98.53% 0.0076 250.77);
+  --gray-100: oklch(96.5% 0.01 250);
+  --gray-300: oklch(85.82% 0.0156 254.4);
+  --gray-400: oklch(70.12% 0.019 252.3);
+  --gray-600: oklch(44.51% 0.0304 257.65);
+  --gray-900: oklch(18.23% 0.0298 274.65);
+  --gray-950: oklch(18.23% 0.0298 274.65);
+  --white: oklch(100% 0 0);
+
+  /* Utility Colors */
+  --mint-50: oklch(97.5% 0.015 165);
+  --mint-200: oklch(92% 0.035 165);
+  --emerald-100: oklch(95.9% 0.04 144);
+  --emerald-800: oklch(52.71% 0.1654 142.1);
+  --orange-100: oklch(96.8% 0.05 90);
+  --orange-800: oklch(55% 0.14 75);
+  --pink-100: oklch(94.8% 0.035 348);
+  --pink-800: oklch(48.55% 0.2038 350.7);
+  --blue-100: oklch(92.8% 0.05 250);
+  --blue-800: oklch(45% 0.2 260);
+
+  /* Spacing */
+  --spacing: 0.25rem;
+}
+
+/* ==========================================
+    Basic reset & typography
+   ========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+html {
+  color-scheme: light;
+}
+
+/*** Global/base styles ***/
+
+body {
+  font-family: var(--font-inter);
+  color: var(--gray-900);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-poppins);
+  text-wrap: balance;
+  line-height: 1.1;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 5px;
+  border: 2px solid var(--gray-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--purple-400);
+}
+
+
+
+
+
+
+/* Kevin Powell's content-grid layout pattern */
+/*
+See these for more info:
+https://www.youtube.com/watch?v=c13gpBrnGEw
+https://www.youtube.com/watch?v=cf-J4ffMBfo
+*/
+.content-grid {
+  --padding-inline: calc(var(--spacing) * 6);
+  --content-max-width: 75rem;
+  --breakout-max-width: 85rem;
+  background-color: var(--emerald-800);
+
+  --breakout-size: calc(
+    (var(--breakout-max-width) - var(--content-max-width)) / 2
+  );
+
+  display: grid;
+  grid-template-columns:
+    [full-width-start] minmax(var(--padding-inline), 1fr)
+    [breakout-start] minmax(0, var(--breakout-size)) [content-start] minmax(
+      min(100% - (var(--padding-inline) * 2), var(--content-max-width)),
+      1fr
+    )
+    [content-end] minmax(0, var(--breakout-size)) [breakout-end] minmax(
+      var(--padding-inline),
+      1fr
+    )
+    [full-width-end];
+}
+
+.content-grid > :not(.breakout, .full-width),
+.full-width > :not(.breakout, .full-width) {
+  grid-column: content;
+}
+
+.content-grid > .breakout {
+  grid-column: breakout;
+}
+
+.content-grid > .full-width {
+  grid-column: full-width;
+
+  display: grid;
+  grid-template-columns: inherit;
+}
+
+/* Screen-reader utility (Visually Hidden) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
